@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>OUTR – Student Registration & Enrollment</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════
+     LANDING / LOGIN PAGE
+════════════════════════════════════════ -->
+<div id="page-login" class="page active">
+  <div class="login-bg">
+    <div class="bg-shape s1"></div>
+    <div class="bg-shape s2"></div>
+    <div class="bg-shape s3"></div>
+  </div>
+
+  <div class="login-container">
+    <!-- LEFT: College Identity -->
+    <div class="login-left">
+      <div class="college-logo">
+        <div class="logo-emblem">
+          <i class="fa-solid fa-university"></i>
+        </div>
+      </div>
+      <h1 class="college-name">Odisha University of Technology and Research</h1>
+      <p class="college-tagline">Bhubaneswar, Odisha &nbsp;·&nbsp; Established 2003</p>
+      <div class="college-stats">
+        <div class="stat"><span>6+</span><small>Schools</small></div>
+        <div class="stat"><span>50+</span><small>Programs</small></div>
+        <div class="stat"><span>NAAC</span><small>Accredited</small></div>
+      </div>
+      <p class="login-subtitle">Student Registration &amp; Enrollment Portal</p>
+    </div>
+
+    <!-- RIGHT: Login Box -->
+    <div class="login-right">
+      <div class="login-card" id="login-card">
+
+        <!-- Tab Toggle -->
+        <div class="login-tabs">
+          <button class="tab-btn active" onclick="switchLoginTab('student')" id="tab-student">
+            <i class="fa-solid fa-user-graduate"></i> Student
+          </button>
+          <button class="tab-btn" onclick="switchLoginTab('admin')" id="tab-admin">
+            <i class="fa-solid fa-user-shield"></i> Admin
+          </button>
+        </div>
+
+        <!-- Student Login Form -->
+        <div id="form-student" class="login-form active">
+          <h2>Student Login</h2>
+          <p class="form-sub">Enter your credentials to access the portal</p>
+          <div class="input-group">
+            <label><i class="fa-solid fa-user"></i> Username</label>
+            <input type="text" id="s-username" placeholder="e.g. john_doe" />
+          </div>
+          <div class="input-group">
+            <label><i class="fa-solid fa-id-card"></i> Registration Number</label>
+            <input type="text" id="s-regno" placeholder="8-digit reg. no. e.g. 23110699" maxlength="8"/>
+          </div>
+          <div class="error-msg" id="s-error"></div>
+          <button class="btn-login" onclick="studentLogin()">
+            <span>Sign In</span><i class="fa-solid fa-arrow-right"></i>
+          </button>
+          <p class="form-note">Contact your administrator to set up your account.</p>
+        </div>
+
+        <!-- Admin Login Form -->
+        <div id="form-admin" class="login-form">
+          <h2>Admin Login</h2>
+          <p class="form-sub">Administrative access only</p>
+          <div class="input-group">
+            <label><i class="fa-solid fa-id-badge"></i> Admin ID</label>
+            <input type="text" id="a-id" placeholder="Admin ID" />
+          </div>
+          <div class="input-group">
+            <label><i class="fa-solid fa-lock"></i> Password</label>
+            <input type="password" id="a-pass" placeholder="Password" />
+          </div>
+          <div class="error-msg" id="a-error"></div>
+          <button class="btn-login" onclick="adminLogin()">
+            <span>Sign In</span><i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+<!-- ════════════════════════════════════════
+     STUDENT DASHBOARD
+════════════════════════════════════════ -->
+<div id="page-student-dashboard" class="page">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="student-sidebar">
+    <div class="sidebar-logo">
+      <i class="fa-solid fa-university"></i>
+      <span>OUTR Portal</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" onclick="showDashTab('dt-home',this)"><i class="fa-solid fa-house"></i> Dashboard</a>
+      <a href="#" class="nav-item" onclick="showDashTab('dt-profile',this)"><i class="fa-solid fa-user-circle"></i> My Profile</a>
+      <a href="#" class="nav-item" onclick="showDashTab('dt-courses',this)"><i class="fa-solid fa-book"></i> My Courses</a>
+      <a href="#" class="nav-item" onclick="showDashTab('dt-attendance',this)"><i class="fa-solid fa-calendar-check"></i> Attendance</a>
+      <a href="#" class="nav-item" onclick="showDashTab('dt-results',this)"><i class="fa-solid fa-chart-bar"></i> Results</a>
+      <a href="#" class="nav-item" onclick="showDashTab('dt-registration',this)"><i class="fa-solid fa-pen-to-square"></i> Registration</a>
+    </nav>
+    <button class="sidebar-logout" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="dash-main">
+
+    <!-- Top Bar -->
+    <div class="topbar">
+      <button class="menu-toggle" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
+      <div class="topbar-info">
+        <span id="topbar-greeting">Welcome!</span>
+        <div class="topbar-avatar" id="topbar-avatar">S</div>
+      </div>
+    </div>
+
+    <!-- ── HOME TAB ── -->
+    <div id="dt-home" class="dash-tab active">
+      <div class="student-hero">
+        <div class="student-hero-info">
+          <div class="student-avatar-big" id="hero-avatar">S</div>
+          <div>
+            <h2 id="hero-name">Student Name</h2>
+            <p id="hero-details">Branch · Semester · Year</p>
+            <span class="badge-active">Active Student</span>
+          </div>
+        </div>
+        <div class="student-hero-stats">
+          <div class="hstat"><span id="hstat-sem">—</span><small>Semester</small></div>
+          <div class="hstat"><span id="hstat-att">—</span><small>Attendance %</small></div>
+          <div class="hstat"><span id="hstat-cgpa">—</span><small>CGPA</small></div>
+          <div class="hstat"><span id="hstat-credits">—</span><small>Credits</small></div>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <div class="info-card" onclick="showDashTab('dt-courses',null)">
+          <i class="fa-solid fa-book card-icon"></i>
+          <h4>My Courses</h4>
+          <p>View enrolled courses for this semester</p>
+        </div>
+        <div class="info-card" onclick="showDashTab('dt-attendance',null)">
+          <i class="fa-solid fa-calendar-check card-icon"></i>
+          <h4>Attendance</h4>
+          <p>Check subject-wise attendance status</p>
+        </div>
+        <div class="info-card" onclick="showDashTab('dt-results',null)">
+          <i class="fa-solid fa-chart-bar card-icon"></i>
+          <h4>Results</h4>
+          <p>View semester examination results</p>
+        </div>
+        <div class="info-card" onclick="showDashTab('dt-registration',null)">
+          <i class="fa-solid fa-pen-to-square card-icon"></i>
+          <h4>Register Next Sem</h4>
+          <p>Enroll for the upcoming semester</p>
+        </div>
+      </div>
+
+      <div class="achievements-section">
+        <h3>Achievements &amp; Credentials</h3>
+        <div id="achievements-list" class="achievements-list">
+          <div class="achievement-chip"><i class="fa-solid fa-trophy"></i> Dean's List – Sem 3</div>
+          <div class="achievement-chip"><i class="fa-solid fa-medal"></i> Hackathon Winner 2024</div>
+          <div class="achievement-chip"><i class="fa-solid fa-certificate"></i> NPTEL Certified – ML</div>
+          <div class="achievement-chip"><i class="fa-solid fa-star"></i> Best Project – Sem 4</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PROFILE TAB ── -->
+    <div id="dt-profile" class="dash-tab">
+      <div class="tab-header"><h2>My Profile</h2></div>
+      <div class="profile-card">
+        <div class="profile-avatar-wrap">
+          <div class="profile-avatar" id="profile-avatar">S</div>
+          <button class="btn-edit-small">Edit Photo</button>
+        </div>
+        <div class="profile-fields" id="profile-fields">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ── COURSES TAB ── -->
+    <div id="dt-courses" class="dash-tab">
+      <div class="tab-header"><h2>My Courses</h2><span id="courses-sem-label" class="sem-label"></span></div>
+      <div id="courses-list" class="courses-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>#</th><th>Subject Code</th><th>Subject Name</th><th>Credits</th><th>Faculty</th><th>Status</th></tr></thead>
+          <tbody id="courses-tbody">
+            <tr><td colspan="6" class="empty-row">No courses enrolled yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── ATTENDANCE TAB ── -->
+    <div id="dt-attendance" class="dash-tab">
+      <div class="tab-header"><h2>Attendance</h2></div>
+      <div class="att-summary-row" id="att-summary"></div>
+      <div id="attendance-list" class="courses-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Subject</th><th>Total Classes</th><th>Attended</th><th>%</th><th>Status</th></tr></thead>
+          <tbody id="att-tbody">
+            <tr><td colspan="5" class="empty-row">No attendance data available.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── RESULTS TAB ── -->
+    <div id="dt-results" class="dash-tab">
+      <div class="tab-header"><h2>Examination Results</h2></div>
+      <div class="result-sem-tabs" id="result-sem-tabs"></div>
+      <div id="results-list" class="courses-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Subject</th><th>Internal</th><th>External</th><th>Total</th><th>Grade</th><th>Status</th></tr></thead>
+          <tbody id="results-tbody">
+            <tr><td colspan="6" class="empty-row">No results published yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="result-cgpa-row" id="result-cgpa-row"></div>
+    </div>
+
+    <!-- ── REGISTRATION TAB ── -->
+    <div id="dt-registration" class="dash-tab">
+      <div class="tab-header"><h2>Semester Registration</h2></div>
+      <div class="reg-status-banner" id="reg-status-banner">
+        <i class="fa-solid fa-circle-info"></i>
+        Registration for next semester is <strong>OPEN</strong>. Complete by <strong>30 April 2026</strong>.
+      </div>
+
+      <form onsubmit="submitSemRegistration(event)" class="sem-reg-form" id="sem-reg-form">
+
+        <!-- SECTION 1: Personal Info – student fills manually -->
+        <div class="form-section">
+          <h3><i class="fa-solid fa-circle-user"></i> Personal Information</h3>
+          <div class="form-grid">
+            <div class="input-group">
+              <label>Full Name *</label>
+              <input type="text" id="sr-name" placeholder="Enter your full name" required />
+            </div>
+            <div class="input-group">
+              <label>Registration Number *</label>
+              <input type="text" id="sr-regno" placeholder="8-digit reg. no. e.g. 23110699" maxlength="8" pattern="\d{8}" required />
+            </div>
+            <div class="input-group">
+              <label>Email Address *</label>
+              <input type="email" id="sr-email" placeholder="e.g. student@outr.ac.in" required />
+            </div>
+            <div class="input-group">
+              <label>Phone Number *</label>
+              <input type="tel" id="sr-phone" placeholder="10-digit mobile number" maxlength="10" required />
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 2: Academic Info – student fills manually -->
+        <div class="form-section">
+          <h3><i class="fa-solid fa-graduation-cap"></i> Academic Information</h3>
+          <div class="form-grid">
+            <div class="input-group">
+              <label>Program Level *</label>
+              <select id="sr-level" onchange="updateSrBranches()" required>
+                <option value="">-- Select Level --</option>
+                <option value="UG">UG (Undergraduate)</option>
+                <option value="PG">PG (Postgraduate)</option>
+                <option value="PhD">PhD</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label>School / Department *</label>
+              <select id="sr-school" onchange="updateSrBranches()" required>
+                <option value="">-- Select School --</option>
+                <option>School of Computer Science</option>
+                <option>School of Mechanical Sciences</option>
+                <option>School of Infrastructure and Planning</option>
+                <option>School of Electronic Sciences</option>
+                <option>School of Electrical Engineering</option>
+                <option>Biotechnology Department</option>
+                <option>Textile Engineering Department</option>
+                <option>Other / New Branch</option>
+              </select>
+            </div>
+            <div class="input-group full">
+              <label>Branch / Program *</label>
+              <select id="sr-branch" required>
+                <option value="">-- Select Level &amp; School First --</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label>Current Semester *</label>
+              <select id="sr-cursem" onchange="updateNextSem()" required>
+                <option value="">-- Current Semester --</option>
+                <option>Semester 1</option><option>Semester 2</option>
+                <option>Semester 3</option><option>Semester 4</option>
+                <option>Semester 5</option><option>Semester 6</option>
+                <option>Semester 7</option><option>Semester 8</option>
+                <option>Semester 9</option><option>Semester 10</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label>Registering for Semester</label>
+              <input type="text" id="sr-nextsem" placeholder="Auto-calculated" readonly
+                     style="background:#eff6ff;border-color:#93c5fd;color:var(--blue);font-weight:700;font-family:var(--font-mono)" />
+            </div>
+            <div class="input-group">
+              <label>Academic Year *</label>
+              <select id="sr-year" required>
+                <option value="">-- Select Year --</option>
+                <option>2025-26</option>
+                <option>2026-27</option>
+                <option>2027-28</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 3: Electives -->
+        <div class="form-section">
+          <h3><i class="fa-solid fa-book-open"></i> Select Elective Courses
+            <span style="font-size:0.8rem;font-weight:400;color:var(--muted)">&nbsp;(Choose up to 2)</span>
+          </h3>
+          <p style="font-size:0.83rem;color:var(--muted);margin-bottom:16px">
+            Select optional elective subjects you wish to study in the upcoming semester.
+          </p>
+          <div class="electives-grid" id="sr-electives"></div>
+        </div>
+
+        <!-- SECTION 4: Declaration -->
+        <div class="form-section">
+          <h3><i class="fa-solid fa-file-signature"></i> Declaration</h3>
+          <label class="checkbox-label">
+            <input type="checkbox" id="sr-declare" required />
+            I hereby declare that all the information provided above is true and accurate to the best of my knowledge.
+            I understand that false information may lead to cancellation of registration.
+            I agree to abide by all university rules and regulations.
+          </label>
+        </div>
+
+        <!-- Error message -->
+        <div class="error-msg" id="sr-error"></div>
+
+        <!-- Actions -->
+        <div class="form-actions" style="justify-content:flex-start;gap:12px">
+          <button type="submit" class="btn-primary">
+            <i class="fa-solid fa-paper-plane"></i> Submit Registration
+          </button>
+          <button type="button" class="btn-secondary" onclick="resetSemRegForm()">
+            <i class="fa-solid fa-rotate-left"></i> Clear Form
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+  </main>
+</div>
+
+
+<!-- ════════════════════════════════════════
+     ADMIN DASHBOARD
+════════════════════════════════════════ -->
+<div id="page-admin-dashboard" class="page">
+
+  <aside class="sidebar admin-sidebar" id="admin-sidebar">
+    <div class="sidebar-logo">
+      <i class="fa-solid fa-shield-halved"></i>
+      <span>Admin Panel</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" onclick="showAdminTab('at-home',this)"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+      <a href="#" class="nav-item" onclick="showAdminTab('at-students',this)"><i class="fa-solid fa-users"></i> Students</a>
+      <a href="#" class="nav-item" onclick="showAdminTab('at-enrollments',this)"><i class="fa-solid fa-list-check"></i> Enrollments</a>
+      <a href="#" class="nav-item" onclick="showAdminTab('at-courses',this)"><i class="fa-solid fa-book-open"></i> Courses</a>
+      <a href="#" class="nav-item" onclick="showAdminTab('at-reports',this)"><i class="fa-solid fa-chart-pie"></i> Reports</a>
+    </nav>
+    <button class="sidebar-logout" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+  </aside>
+
+  <main class="dash-main">
+    <div class="topbar">
+      <button class="menu-toggle" onclick="toggleAdminSidebar()"><i class="fa-solid fa-bars"></i></button>
+      <div class="topbar-info">
+        <span>Administrator</span>
+        <div class="topbar-avatar admin-av">A</div>
+      </div>
+    </div>
+
+    <!-- ── ADMIN HOME ── -->
+    <div id="at-home" class="dash-tab active">
+      <div class="tab-header"><h2>Admin Overview</h2></div>
+      <div class="admin-stats-row">
+        <div class="astat-card"><i class="fa-solid fa-users"></i><span id="as-total">0</span><p>Total Students</p></div>
+        <div class="astat-card"><i class="fa-solid fa-list-check"></i><span id="as-pending">0</span><p>Pending Enrollments</p></div>
+        <div class="astat-card"><i class="fa-solid fa-check-circle"></i><span id="as-approved">0</span><p>Approved</p></div>
+        <div class="astat-card"><i class="fa-solid fa-book-open"></i><span id="as-courses">50+</span><p>Programs</p></div>
+      </div>
+      <div class="recent-section">
+        <h3>Recent Registrations</h3>
+        <table class="data-table">
+          <thead><tr><th>Reg No.</th><th>Name</th><th>Branch</th><th>Semester</th><th>Date</th><th>Status</th></tr></thead>
+          <tbody id="recent-tbody">
+            <tr><td colspan="6" class="empty-row">No registrations yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── STUDENTS ── -->
+    <div id="at-students" class="dash-tab">
+      <div class="tab-header">
+        <h2>Student Records</h2>
+        <input type="text" id="student-search" placeholder="Search by name or reg. no…" oninput="filterStudents()" class="search-input"/>
+      </div>
+      <table class="data-table">
+        <thead><tr><th>Reg No.</th><th>Name</th><th>Branch</th><th>Sem</th><th>Level</th><th>Actions</th></tr></thead>
+        <tbody id="students-tbody">
+          <tr><td colspan="6" class="empty-row">No student records found.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ── ENROLLMENTS ── -->
+    <div id="at-enrollments" class="dash-tab">
+      <div class="tab-header"><h2>Enrollment Approvals</h2></div>
+      <div class="filter-row">
+        <select id="enroll-filter" onchange="filterEnrollments()">
+          <option value="all">All</option>
+          <option value="pending">Pending</option>
+          <option value="approved">Approved</option>
+          <option value="rejected">Rejected</option>
+        </select>
+      </div>
+      <table class="data-table">
+        <thead><tr><th>Reg No.</th><th>Name</th><th>Semester</th><th>Submitted</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="enrollments-tbody">
+          <tr><td colspan="6" class="empty-row">No enrollment requests.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ── COURSES ── -->
+    <div id="at-courses" class="dash-tab">
+      <div class="tab-header"><h2>Course Management</h2></div>
+      <div id="admin-courses-list" class="courses-by-school"></div>
+    </div>
+
+    <!-- ── REPORTS ── -->
+    <div id="at-reports" class="dash-tab">
+      <div class="tab-header"><h2>Reports</h2></div>
+      <div class="report-cards">
+        <div class="report-card" onclick="generateReport('admission')">
+          <i class="fa-solid fa-file-import"></i>
+          <h4>Admissions Report</h4>
+          <p>School-wise & branch-wise admission data</p>
+        </div>
+        <div class="report-card" onclick="generateReport('enrollment')">
+          <i class="fa-solid fa-file-circle-check"></i>
+          <h4>Enrollment Report</h4>
+          <p>Semester-wise enrollment summary</p>
+        </div>
+        <div class="report-card" onclick="generateReport('attendance')">
+          <i class="fa-solid fa-file-lines"></i>
+          <h4>Attendance Report</h4>
+          <p>Defaulter list &amp; subject-wise summary</p>
+        </div>
+        <div class="report-card" onclick="generateReport('results')">
+          <i class="fa-solid fa-file-chart-column"></i>
+          <h4>Results Report</h4>
+          <p>Pass/fail analysis &amp; CGPA distribution</p>
+        </div>
+      </div>
+      <div id="report-output" class="report-output"></div>
+    </div>
+
+  </main>
+</div>
+
+
+<!-- ════════════════════════════════════════
+     SUCCESS MODAL
+════════════════════════════════════════ -->
+<div id="modal-success" class="modal-overlay" style="display:none">
+  <div class="modal-box">
+    <div class="modal-icon success"><i class="fa-solid fa-circle-check"></i></div>
+    <h3 id="modal-title">Registration Submitted!</h3>
+    <p id="modal-msg">Your registration has been submitted successfully. You will be notified once it is approved by the administrator.</p>
+    <button class="btn-primary" onclick="closeModal()">OK</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
